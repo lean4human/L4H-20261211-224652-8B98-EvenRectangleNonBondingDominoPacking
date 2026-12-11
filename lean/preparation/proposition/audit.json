@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "When either size is zero the strict inequality for that coordinate is impossible, so there are no board cells.",
+      "clause": "board-and-distance",
+      "conclusion": "The two coordinate distances are added, giving the Manhattan distance used for domino adjacency and separation of distinct dominoes.",
+      "definitions": "Natural number coordinates enforce both lower bounds of zero. Each use of natural distance takes the absolute difference of the corresponding coordinates.",
+      "dependencies": "The coordinate pairs and natural number distance come from Mathlib and the board and distance predicates are given in the frozen target.",
+      "hypotheses": "The strict upper bounds for each endpoint keep both cells within the board. Parity constrains the final claim and leaves these definitions general.",
+      "nonvacuity": "The board with two rows and two columns has four admissible cells and has both adjacent and diagonally separated cell pairs.",
+      "quantifiers": "The coordinates range over all pairs with the stated row and column bounds, and the distance formula applies to every pair of cells.",
+      "scope_and_credit": "Mathar describes the rectangular grid and the Manhattan criterion on page one. Zero-based indexing is the coordinate convention used to represent that grid.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict coordinate bounds rule out dominoes on a board with a zero side. An individual domino may occupy boundary cells whenever both endpoints fit.",
+      "clause": "domino",
+      "conclusion": "Admissible dominoes are exactly unit horizontal or vertical neighbors, as specified in the opening of Mathar’s paper.",
+      "definitions": "Equality to the finite set containing the two endpoints makes the pair unordered. Distance one forces distinct endpoints that differ by one in exactly one coordinate.",
+      "dependencies": "The domino predicate uses the preceding local Manhattan distance and Mathlib finite sets to represent unordered pairs.",
+      "hypotheses": "Both endpoints must lie within the bounds of the same rectangular board and their Manhattan distance must equal one.",
+      "nonvacuity": "The cells in row zero and columns zero and one give a domino on the board with two rows and two columns.",
+      "quantifiers": "Each alleged domino must admit two endpoints in the board, with the two coordinates of each endpoint bounded independently.",
+      "scope_and_credit": "This clause records Mathar’s two-square domino from the first paragraph on page one and the rectangular board in Definition One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set satisfies both universal conditions, and it is the only legal placement if either board dimension is zero.",
+      "clause": "legal-placement",
+      "conclusion": "A legal placement consists of valid dominoes without overlap or shared edges, while contacts at a corner satisfy the distance bound.",
+      "definitions": "The placement is a finite set of finite sets of cells. Overlapping cells have distance zero, edge neighbors have distance one, and corner neighbors have distance two.",
+      "dependencies": "Both local predicates for domino validity and Manhattan distance are defined in the target, using Mathlib’s finite sets and natural numbers.",
+      "hypotheses": "For the separation condition the two dominoes must be distinct members of the same placement, with each tested cell taken from its own domino.",
+      "nonvacuity": "The empty placement exists on every board. A single valid domino also forms a legal placement wherever its endpoints fit.",
+      "quantifiers": "Every domino in the placement is valid, and the separation condition ranges over every distinct pair of dominoes and every cross pair of their cells.",
+      "scope_and_credit": "The rule is the non-bonding convention in Mathar’s opening paragraph and Definition One, with the empty placement recorded in Equation Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty placement puts zero in the set for all sizes. On a board with a zero side, zero is its sole member and therefore its greatest member.",
+      "clause": "maximum",
+      "conclusion": "Being greatest requires membership of the proposed size and an upper bound on all members, expressing the exact maximum in both directions.",
+      "definitions": "The paper counts legal placements of a given size. The formal set records precisely the sizes for which that count is positive.",
+      "dependencies": "The target uses the cardinality of finite sets, the local packing predicate and Mathlib’s greatest-element predicate on natural numbers.",
+      "hypotheses": "The board is finite, and membership in the set requires an actual packing satisfying both the validity and separation conditions.",
+      "nonvacuity": "The empty placement witnesses a feasible size before any parity assumption or proof of the asserted maximum.",
+      "quantifiers": "A natural number belongs to the set of attainable sizes if there exists a legal packing of that cardinality. Being greatest compares it with every attainable size.",
+      "scope_and_credit": "Mathar defines the count in Definition One and the maximum in Definition Two and Equation Four. The positivity test corresponds to existence at fixed cardinality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a zero side, the product is zero and only the empty placement is available. For positive even sides the exact maximum remains the statement to prove.",
+      "clause": "even-board-conjecture",
+      "conclusion": "The stated quarter of the area is the exact greatest attainable number, requiring both a legal placement of that size and a bound for every legal placement.",
+      "definitions": "The conclusion uses the greatest attainable packing size and the natural quotient of the product of the two dimensions by four.",
+      "dependencies": "The claim uses Mathlib evenness, natural arithmetic and greatest element, together with the packing definitions in the same target.",
+      "hypotheses": "Evenness of both sides supplies two factors of two, so their product is divisible by four. The statement includes zero among the even dimensions.",
+      "nonvacuity": "The parity hypotheses hold on positive boards, including the board with two rows and two columns, and the set of feasible sizes always contains zero.",
+      "quantifiers": "The target is universal over both natural number board dimensions and applies when each dimension separately satisfies evenness.",
+      "scope_and_credit": "Richard J. Mathar gives this exact double-even formula as Conjecture Three in the April 2024 version. Conjecture One concerns the count of pairs.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "99609c86180f59d00d3267be690967f8018eff7967e241b32244003ba1bba4e8",
+  "repository": "lean4human/L4H-20261211-224652-8B98-EvenRectangleNonBondingDominoPacking",
+  "reviewer_operation": "site-review-uvqFMSk2ljGksq1VwPjVik7aJdfamqyPrzmpQrsCYf8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and target account for the board, the two-cell domino, the pairwise separation and empty placement in Mathar’s first definition and Equation Two, the maximum in Definition Two and Equation Four, and the double-even exact value in Conjecture Three. The paper includes zero rows in Equation Five and zero columns by symmetry in Equation One. Attainability and a bound on every legal size are both present in the greatest-element conclusion.",
+  "source_digest": "646fbc220d9fb83f2d0602253c41e51490438bf4ccffff25df4f7f3a2c055997",
+  "target_id": "proposition"
+}

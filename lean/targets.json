@@ -24,6 +24,30 @@
           "value": "确定两边均为偶数的矩形棋盘上骨牌摆放的最大数目，同时要求证明上界并给出达到上界的摆法。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero-row values of the paper’s generating function and the row-column symmetry justify the zero-side convention. A zero side leaves no cells and the empty placement has the required maximum of zero.",
+        "correspondence": {
+          "conclusion": "The quarter-area value is the greatest member of the attainable sizes. This gives existence at that value and the same upper bound on every feasible size.",
+          "correspondence": "Zero-based coordinates describe the same rectangular board. The distance on natural coordinates implements absolute differences, and the two even dimensions make division by four exact.",
+          "definitions": "The paper’s domino and separation rule use Manhattan distance. The count is positive exactly when a finite legal set of that size exists, giving the set in the maximum definition.",
+          "hypotheses": "Both board dimensions are natural numbers and each is even. All domino endpoints lie in the board and distinct dominoes satisfy the required cell separation.",
+          "reviewer": "site-review-uvqFMSk2ljGksq1VwPjVik7aJdfamqyPrzmpQrsCYf8",
+          "scope": "The claim covers all even-by-even rectangles, including zero sides under the paper’s empty-board convention. Mathar separately states a pair count and two mixed-parity maximum formulas.",
+          "source_statement": "Conjecture Three in section three on page twelve of Mathar’s first preprint version assigns the double-even rectangle an exact maximum of one quarter of its area."
+        },
+        "dependencies": "The target imports Mathlib. Board adjacency and packing legality are defined within the proposition, and its conclusion uses finite set cardinality, natural number arithmetic and the greatest-element predicate.",
+        "domains": "Row and column counts and attainable sizes are natural numbers. A cell is a pair of natural coordinates with strict upper bounds, a domino is a two-cell finite set, and a placement is a finite set of dominoes.",
+        "evidence": {
+          "audit_sha256": "e8166276af085cf2fd2bb5394fbc0422e8d39a288bd9b6426eccab01cf10992e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "99609c86180f59d00d3267be690967f8018eff7967e241b32244003ba1bba4e8"
+        },
+        "nonvacuity": "The empty placement establishes that the feasible sizes form a nonempty set on every board. Both parity assumptions hold on the board with two rows and two columns.",
+        "preparer": "site-publication-56d3b447f0af2516748313ce10ebdafc7ad5d633",
+        "reviewer": "site-review-uvqFMSk2ljGksq1VwPjVik7aJdfamqyPrzmpQrsCYf8",
+        "source_sha256": "646fbc220d9fb83f2d0602253c41e51490438bf4ccffff25df4f7f3a2c055997",
+        "target_digest": "adadac908059ae6c81c28861a5e022e79617c737a4f440f57ee3b2eba1df4fc1"
+      },
       "source": {
         "authors": [
           "Richard J. Mathar"
@@ -34,7 +58,7 @@
         "revision": "56d3b447f0af2516748313ce10ebdafc7ad5d633",
         "sha256": "646fbc220d9fb83f2d0602253c41e51490438bf4ccffff25df4f7f3a2c055997"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "adadac908059ae6c81c28861a5e022e79617c737a4f440f57ee3b2eba1df4fc1"
     }
   }

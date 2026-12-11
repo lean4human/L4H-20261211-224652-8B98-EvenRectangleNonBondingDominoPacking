@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The cells are indexed by integer pairs $(i,j)$ with $0\\le i<r$ and $0\\le j<c$. The Manhattan distance between $(i,j)$ and $(i',j')$ is $|i-i'|+|j-j'|$.",
+      "id": "board-and-distance",
+      "lean_fragment": "let cellDistance (p q : ℕ × ℕ) : ℕ :=\n    Nat.dist p.1 q.1 + Nat.dist p.2 q.2\n  let isDomino (r c : ℕ) (s : Finset (ℕ × ℕ)) : Prop :=\n    ∃ p q : ℕ × ℕ,\n      s = {p, q} ∧ p.1 < r ∧ p.2 < c ∧ q.1 < r ∧ q.2 < c ∧\n        cellDistance p q = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A domino is an unordered pair of board cells at Manhattan distance one.",
+      "id": "domino",
+      "lean_fragment": "let isDomino (r c : ℕ) (s : Finset (ℕ × ℕ)) : Prop :=\n    ∃ p q : ℕ × ℕ,\n      s = {p, q} ∧ p.1 < r ∧ p.2 < c ∧ q.1 < r ∧ q.2 < c ∧\n        cellDistance p q = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A legal placement is a set of dominoes in which each cell of one domino is at Manhattan distance at least two from each cell of every other domino. Contact at a corner is allowed. The empty placement is legal.",
+      "id": "legal-placement",
+      "lean_fragment": "let isPacking (r c : ℕ) (P : Finset (Finset (ℕ × ℕ))) : Prop :=\n    (∀ s ∈ P, isDomino r c s) ∧\n      (∀ s ∈ P, ∀ t ∈ P, s ≠ t →\n        ∀ p ∈ s, ∀ q ∈ t, 2 ≤ cellDistance p q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $D(r,c,d)$ be the number of legal placements of exactly $d$ dominoes on an $r\\times c$ board. Define the maximum number of dominoes that can be placed by\n$$\\bar d(r,c)=\\max\\{d\\in\\mathbb{Z}_{\\ge 0}:D(r,c,d)>0\\}.$$",
+      "id": "maximum",
+      "lean_fragment": "IsGreatest {d : ℕ | ∃ P : Finset (Finset (ℕ × ℕ)), isPacking r c P ∧ P.card = d}\n      (r * c / 4)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that for every pair of nonnegative even integers $r$ and $c$,\n$$\\bar d(r,c)=\\frac{rc}{4}.$$",
+      "id": "even-board-conjecture",
+      "lean_fragment": "∀ r c : ℕ, Even r → Even c →\n    IsGreatest {d : ℕ | ∃ P : Finset (Finset (ℕ × ℕ)), isPacking r c P ∧ P.card = d}\n      (r * c / 4)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-56d3b447f0af2516748313ce10ebdafc7ad5d633",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement checks an exact maximum. It requires a legal packing of the proposed size and bounds the size of every legal packing on the same board.",
+      "credit": "Richard J. Mathar defined the packing convention and stated this exact maximum as Conjecture Three in the April 2024 version of his paper.",
+      "motivation": "Mathar’s tables record how many non-bonding dominoes fit on small rectangular boards. His conjecture asks whether the maximum on every board with two even sides equals one quarter of the number of cells.",
+      "statement": "Let $D(r,c,d)$ be the number of legal placements of exactly $d$ dominoes on an $r\\times c$ board. Define the maximum number of dominoes that can be placed by\n$$\\bar d(r,c)=\\max\\{d\\in\\mathbb{Z}_{\\ge 0}:D(r,c,d)>0\\}.$$\nShow that for every pair of nonnegative even integers $r$ and $c$,\n$$\\bar d(r,c)=\\frac{rc}{4}.$$",
+      "title": "Mathar’s conjecture on non-bonding domino packing on even-sided boards"
+    },
+    "zh": {
+      "contribution": "形式化陈述要求存在达到所给数目的合法摆法，同时要求同一棋盘上的任何合法摆法均至多使用这么多块骨牌。",
+      "credit": "理查德·J·马塔尔在二〇二四年四月的预印本中定义不共边骨牌摆法，并在第三节第十二页以猜想三提出这个精确公式。",
+      "motivation": "马塔尔根据小规模矩形棋盘的数据提出猜想，询问两边均为偶数时，最多可摆数是否等于棋盘总格数的四分之一。",
+      "statement": "设 $D(r,c,d)$ 是在 $r\\times c$ 棋盘上恰好摆放 $d$ 块骨牌的合法摆法数。记最多可摆放的骨牌数为\n$$\\bar d(r,c)=\\max\\{d\\in\\mathbb{Z}_{\\ge 0}:D(r,c,d)>0\\}.$$\n证明对任意非负偶整数 $r$ 和 $c$，都有\n$$\\bar d(r,c)=\\frac{rc}{4}.$$",
+      "title": "马塔尔关于偶数边矩形棋盘上不共边骨牌最大摆放数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-224652-8B98-EvenRectangleNonBondingDominoPacking",
+  "review_scope": {
+    "boundary_cases": "The zero-row values of the paper’s generating function and the row-column symmetry justify the zero-side convention. A zero side leaves no cells and the empty placement has the required maximum of zero.",
+    "correspondence": {
+      "conclusion": "The quarter-area value is the greatest member of the attainable sizes. This gives existence at that value and the same upper bound on every feasible size.",
+      "correspondence": "Zero-based coordinates describe the same rectangular board. The distance on natural coordinates implements absolute differences, and the two even dimensions make division by four exact.",
+      "definitions": "The paper’s domino and separation rule use Manhattan distance. The count is positive exactly when a finite legal set of that size exists, giving the set in the maximum definition.",
+      "hypotheses": "Both board dimensions are natural numbers and each is even. All domino endpoints lie in the board and distinct dominoes satisfy the required cell separation.",
+      "reviewer": "site-review-uvqFMSk2ljGksq1VwPjVik7aJdfamqyPrzmpQrsCYf8",
+      "scope": "The claim covers all even-by-even rectangles, including zero sides under the paper’s empty-board convention. Mathar separately states a pair count and two mixed-parity maximum formulas.",
+      "source_statement": "Conjecture Three in section three on page twelve of Mathar’s first preprint version assigns the double-even rectangle an exact maximum of one quarter of its area."
+    },
+    "dependencies": "The target imports Mathlib. Board adjacency and packing legality are defined within the proposition, and its conclusion uses finite set cardinality, natural number arithmetic and the greatest-element predicate.",
+    "domains": "Row and column counts and attainable sizes are natural numbers. A cell is a pair of natural coordinates with strict upper bounds, a domino is a two-cell finite set, and a placement is a finite set of dominoes.",
+    "nonvacuity": "The empty placement establishes that the feasible sizes form a nonempty set on every board. Both parity assumptions hold on the board with two rows and two columns.",
+    "preparer": "site-publication-56d3b447f0af2516748313ce10ebdafc7ad5d633",
+    "reviewer": "site-review-uvqFMSk2ljGksq1VwPjVik7aJdfamqyPrzmpQrsCYf8",
+    "source_sha256": "646fbc220d9fb83f2d0602253c41e51490438bf4ccffff25df4f7f3a2c055997",
+    "target_digest": "adadac908059ae6c81c28861a5e022e79617c737a4f440f57ee3b2eba1df4fc1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Richard J. Mathar"
+    ],
+    "locator": "Section Three, page twelve, Conjecture Three. For the definitions, see Definition One on page one and Definition Two and Equation Four on page two.",
+    "path": "README.md",
+    "prior_credit": "Richard J. Mathar introduced the packing convention and stated the exact formula as Conjecture Three in his 2024 preprint.",
+    "revision": "56d3b447f0af2516748313ce10ebdafc7ad5d633",
+    "sha256": "646fbc220d9fb83f2d0602253c41e51490438bf4ccffff25df4f7f3a2c055997"
+  },
+  "source_digest": "646fbc220d9fb83f2d0602253c41e51490438bf4ccffff25df4f7f3a2c055997",
+  "sources": {
+    "README.md": {
+      "sha256": "646fbc220d9fb83f2d0602253c41e51490438bf4ccffff25df4f7f3a2c055997"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let cellDistance (p q : ℕ × ℕ) : ℕ :=\n    Nat.dist p.1 q.1 + Nat.dist p.2 q.2\n  let isDomino (r c : ℕ) (s : Finset (ℕ × ℕ)) : Prop :=\n    ∃ p q : ℕ × ℕ,\n      s = {p, q} ∧ p.1 < r ∧ p.2 < c ∧ q.1 < r ∧ q.2 < c ∧\n        cellDistance p q = 1\n  let isPacking (r c : ℕ) (P : Finset (Finset (ℕ × ℕ))) : Prop :=\n    (∀ s ∈ P, isDomino r c s) ∧\n      (∀ s ∈ P, ∀ t ∈ P, s ≠ t →\n        ∀ p ∈ s, ∀ q ∈ t, 2 ≤ cellDistance p q)\n  ∀ r c : ℕ, Even r → Even c →\n    IsGreatest {d : ℕ | ∃ P : Finset (Finset (ℕ × ℕ)), isPacking r c P ∧ P.card = d}\n      (r * c / 4)\n",
+    "state": "preparing",
+    "target_digest": "adadac908059ae6c81c28861a5e022e79617c737a4f440f57ee3b2eba1df4fc1"
+  },
+  "target_id": "proposition"
+}
