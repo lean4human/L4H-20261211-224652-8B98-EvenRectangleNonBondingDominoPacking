@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-224652-8B98-EvenRectangleNonBondingDominoPacking",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $D(r,c,d)$ be the number of legal placements of exactly $d$ dominoes on an $r\\times c$ board. Define the maximum number of dominoes that can be placed by\n$$\\bar d(r,c)=\\max\\{d\\in\\mathbb{Z}_{\\ge 0}:D(r,c,d)>0\\}.$$\nShow that for every pair of nonnegative even integers $r$ and $c$,\n$$\\bar d(r,c)=\\frac{rc}{4}.$$",
+          "title": "Mathar’s conjecture on non-bonding domino packing on even-sided boards",
+          "value": "Determines the exact maximum on every rectangular board with two even side lengths by requiring both a sharp upper bound and a placement attaining it."
+        },
+        "zh": {
+          "statement": "设 $D(r,c,d)$ 是在 $r\\times c$ 棋盘上恰好摆放 $d$ 块骨牌的合法摆法数。记最多可摆放的骨牌数为\n$$\\bar d(r,c)=\\max\\{d\\in\\mathbb{Z}_{\\ge 0}:D(r,c,d)>0\\}.$$\n证明对任意非负偶整数 $r$ 和 $c$，都有\n$$\\bar d(r,c)=\\frac{rc}{4}.$$",
+          "title": "马塔尔关于偶数边矩形棋盘上不共边骨牌最大摆放数的猜想",
+          "value": "确定两边均为偶数的矩形棋盘上骨牌摆放的最大数目，同时要求证明上界并给出达到上界的摆法。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Richard J. Mathar"
+        ],
+        "locator": "Section Three, page twelve, Conjecture Three. For the definitions, see Definition One on page one and Definition Two and Equation Four on page two.",
+        "path": "README.md",
+        "prior_credit": "Richard J. Mathar introduced the packing convention and stated the exact formula as Conjecture Three in his 2024 preprint.",
+        "revision": "56d3b447f0af2516748313ce10ebdafc7ad5d633",
+        "sha256": "646fbc220d9fb83f2d0602253c41e51490438bf4ccffff25df4f7f3a2c055997"
+      },
+      "state": "preparing",
+      "target_digest": "adadac908059ae6c81c28861a5e022e79617c737a4f440f57ee3b2eba1df4fc1"
+    }
+  }
 }
